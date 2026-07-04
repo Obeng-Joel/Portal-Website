@@ -1,0 +1,503 @@
+/* ========================================
+   CSS VARIABLES
+   ======================================== */
+
+:root {
+  --primary: #d9edf7;
+  --profile-bg: #c98d58;
+  --badge-bg: #4db6c6;
+  --text: #555555;
+  --label: #666666;
+  --border: #dddddd;
+  --purple: #6f2dbd;
+  --purple-hover: #5a1f9e;
+  --white: #ffffff;
+  --light-bg: #f8f9fa;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*========================================
+   MAIN CONTAINER
+   ======================================== */
+
+.profile-container {
+  flex: 1;
+  width: 95%;
+  max-width: 1300px;
+  margin: 20px auto;
+  padding: 20px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 15px var(--shadow);
+}
+
+/* ========================================
+   ALERT MESSAGES
+   ======================================== */
+
+.alert {
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.alert-danger ul {
+  margin: 5px 0 0 20px;
+  padding: 0;
+}
+
+/* ========================================
+   BACK BUTTON
+   ======================================== */
+
+.back-button-wrapper {
+  margin-bottom: 15px;
+}
+
+.btn-back {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--purple);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn-back:hover {
+  background: var(--purple-hover);
+  color: var(--white);
+}
+
+/* ========================================
+   TOP ROW: PROFILE CARD + PERSONAL INFORMATION
+   ======================================== */
+
+.top-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+/* ========================================
+   LEFT COLUMN: PROFILE CARD
+   ======================================== */
+
+.profile-card {
+  width: 250px;
+  flex-shrink: 0;
+  background: var(--profile-bg);
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  border-radius: 4px 0 0 4px;
+}
+
+/* ========================================
+   PROFILE IMAGE - IMPROVED!
+   ======================================== */
+
+.profile-image-wrapper {
+  width: 140px;
+  height: 140px;
+  overflow: hidden;
+
+  margin-bottom: 5px;
+  flex-shrink: 0;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-image-placeholder {
+  width: 140px;
+  height: 140px;
+
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  margin-bottom: 15px;
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--white);
+  margin-bottom: 10px;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+
+/* ========================================
+   STATUS BADGE
+   ======================================== */
+
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* Status Badge Colors */
+.status-undecided {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-admitted {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ========================================
+   RIGHT COLUMN: INFORMATION SECTIONS
+   ======================================== */
+
+.personal-info {
+  flex: 1;
+  margin-left: 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+}
+
+/* ========================================
+   SECTION STYLING (shared)
+   ======================================== */
+
+.info-section {
+  width: 100%;
+}
+
+.section-heading {
+  background: var(--primary);
+  height: 35px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  border-bottom: 1px solid #d0d0d0;
+}
+
+.section-body {
+  padding: 20px 15px;
+  background: var(--white);
+}
+
+/* ========================================
+   SECTION 1: PERSONAL INFORMATION
+   ======================================== */
+
+.info-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.info-label {
+  width: 150px;
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.info-value {
+  font-weight: 400;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* ========================================
+   SECTION 2: OTHER INFORMATION (3-column grid)
+   ======================================== */
+
+.other-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+/* ========================================
+   SECTION 3: ACADEMICS RELATED INFORMATION (grid)
+   ======================================== */
+
+.academics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ========================================
+   GRID ITEM (shared by section 2 & 3)
+   ======================================== */
+
+.grid-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-label {
+  font-weight: 600;
+  color: var(--label);
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.grid-value {
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* ========================================
+   STATUS CHANGE DROPDOWN
+   ======================================== */
+
+.status-select {
+  height: 38px;
+  border: 2px solid #cccccc;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: var(--white);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.status-select:hover {
+  border-color: #999999;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: var(--purple);
+}
+
+/* ========================================
+   UPDATE BUTTON
+   ======================================== */
+
+.btn-update {
+  padding: 10px;
+  background: var(--purple);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-update:hover {
+  background: var(--purple-hover);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablet: 900px and below */
+@media (max-width: 900px) {
+  .top-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 4px 4px 0 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .profile-image-wrapper,
+  .profile-image-placeholder {
+    width: 100px;
+    height: 100px;
+  }
+
+  .personal-info {
+    margin-left: 0;
+    width: 100%;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .other-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .academics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: 600px and below */
+@media (max-width: 600px) {
+  .profile-container {
+    width: 100%;
+    padding: 10px;
+    margin: 10px auto;
+    border-radius: 0;
+  }
+
+  .info-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .info-label {
+    width: 100%;
+  }
+
+  .other-info-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .academics-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .profile-card {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .profile-image-wrapper,
+  .profile-image-placeholder {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-name {
+    font-size: 16px;
+  }
+
+  .btn-back {
+    display: block;
+    text-align: center;
+  }
+
+  .back-button-wrapper {
+    margin-bottom: 10px;
+  }
+
+  .section-body {
+    padding: 15px 10px;
+  }
+
+  .grid-item {
+    margin-bottom: 5px;
+  }
+
+  .btn-update {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+/* Small phones: 400px and below */
+@media (max-width: 400px) {
+  .profile-container {
+    padding: 8px;
+  }
+
+  .profile-image-wrapper,
+  .profile-image-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile-image-placeholder {
+    font-size: 2.5rem;
+  }
+
+  .section-body {
+    padding: 12px 8px;
+  }
+
+  .section-heading {
+    font-size: 13px;
+    height: 30px;
+    padding: 0 10px;
+  }
+
+  .btn-update {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .status-select {
+    font-size: 13px;
+    height: 34px;
+  }
+}

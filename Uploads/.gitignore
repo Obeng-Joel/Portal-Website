@@ -1,0 +1,4 @@
+# Student photos uploaded through the app are stored here.
+# They must never be committed: ignore everything except this file.
+*
+!.gitignore

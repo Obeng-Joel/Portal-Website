@@ -121,7 +121,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 // Generate unique filename
                 $new_file_name = time() . '_' . uniqid() . '.' . $file_ext;
-                $upload_path = 'uploads/' . $new_file_name;
+                // Save into the uploads/ folder next to this script. The full
+                // path works on any server, and the folder name must match
+                // exactly: Linux hosts treat "Uploads" and "uploads" as different.
+                $upload_dir = __DIR__ . '/uploads';
+                if (!is_dir($upload_dir)) {
+                    mkdir($upload_dir, 0755, true);
+                }
+                $upload_path = $upload_dir . '/' . $new_file_name;
                 
                 // Move uploaded file
                 if (move_uploaded_file($file_tmp, $upload_path)) {
